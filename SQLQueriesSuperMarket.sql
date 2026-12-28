@@ -43,4 +43,14 @@ GROUP BY [Product line]
 HAVING AVG(CAST([Unit price] AS DECIMAL(18,2))) > 50
 ORDER BY AvgUnitPrice DESC;
 
-
+---7. Rank product lines by total sales within each branch
+SELECT Branch,
+       [Product line],
+       SUM(CAST(Sales AS DECIMAL(18,2))) AS TotalSales,
+       RANK() OVER (
+           PARTITION BY Branch
+           ORDER BY SUM(CAST(Sales AS DECIMAL(18,2))) DESC
+       ) AS SalesRank
+FROM SuperMarket
+GROUP BY Branch, [Product line]
+ORDER BY Branch, SalesRank;
