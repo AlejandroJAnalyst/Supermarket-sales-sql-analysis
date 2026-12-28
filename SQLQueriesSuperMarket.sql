@@ -50,6 +50,20 @@ SELECT Branch,
        RANK() OVER (
            PARTITION BY Branch
            ORDER BY SUM(CAST(Sales AS DECIMAL(18,2))) DESC
+
+       ---8. Total sales by weekday
+SELECT DATENAME(WEEKDAY, [Date]) AS WeekDay,
+       SUM(CAST(Sales AS DECIMAL(18,2))) AS TotalSales
+FROM SuperMarket
+GROUP BY DATENAME(WEEKDAY, [Date])
+ORDER BY TotalSales DESC;
+
+---9. Total sales by hour
+SELECT DATEPART(HOUR, [Time]) AS SaleHour,
+       SUM(CAST(Sales AS DECIMAL(18,2))) AS TotalSales
+FROM SuperMarket
+GROUP BY DATEPART(HOUR, [Time])
+ORDER BY TotalSales DESC;
        ) AS SalesRank
 FROM SuperMarket
 GROUP BY Branch, [Product line]
