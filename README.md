@@ -1,5 +1,9 @@
 # Supermarket Sales SQL Analysis
 
+> **In short:** I used SQL to find out where a supermarket makes its money. Members, women shoppers, the Giza branch and Saturdays bring in the most sales, which points to clear actions on staffing, stock and loyalty.
+
+**Skills shown:** SQL Server, data aggregation, window functions, business insights.
+
 ## Project Context
 A supermarket with three branches (Alex, Cairo and Giza) records every invoice, and managers need to know where the money comes from to plan staff, stock and loyalty actions. This project analyzes 1,000 invoices from the first quarter of 2019 with SQL Server.
 
@@ -41,7 +45,3 @@ Supermarket Sales Dataset from Kaggle, provided by Fares Ashraf. Key columns inc
 
 ## Contact
 For questions or suggestions, please open an issue.
-
-> **In short:** I used SQL to find out where a supermarket makes its money. Members, women shoppers, the Giza branch and Saturdays bring in the most sales, which points to clear actions on staffing, stock and loyalty.
-
-**Skills shown:** SQL Server, data aggregation, window functions, business insights.
